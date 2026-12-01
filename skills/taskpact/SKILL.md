@@ -1,6 +1,6 @@
 ---
 name: taskpact
-description: Use for any task that changes something outside the conversation or may outlive one session — operating an app or web page, publishing, sending, deploying, batch edits, long multi-step jobs. Gives the task an execution contract: preflight, route choice, risk tiers and human handoff, verification, checkpoints, budget, and one of five end states.
+description: Execution contract for agent tasks that have real-world side effects. Use whenever a task will send, publish, post, deploy, pay, delete, submit a form or change settings; operate a desktop app, website or mobile app on the user's behalf; run a batch over many items; or take more than about ten steps or continue across sessions, even if the user never mentions safety or verification. Provides a preflight check, the route and tool to reach the software (API, CLI, browser, accessibility tree, screenshots), when to ask the human first and how to hand off and resume, how to prove the result, a resumable task file, budget limits, and five end states in place of a bare "done". Also use when resuming unfinished work or when the user asks whether something actually worked. Not for questions, read-only lookups, drafting text, or ordinary edits to files in the workspace.
 ---
 
 # Taskpact: the execution contract

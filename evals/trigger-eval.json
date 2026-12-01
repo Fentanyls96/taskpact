@@ -1,0 +1,82 @@
+[
+  {
+    "query": "把 docs/release-notes-v2.3.md 发到公司的飞书群里，然后把官网的版本号也更新一下，部署到生产",
+    "should_trigger": true
+  },
+  {
+    "query": "I have 340 product images in ~/Downloads/spring-batch, need them all uploaded to our Shopify store through the admin and each one attached to the matching SKU from skus.csv. go",
+    "should_trigger": true
+  },
+  {
+    "query": "昨天让你帮我在小红书后台提交的那个小工具新版本，审核过了没？没过的话接着弄",
+    "should_trigger": true
+  },
+  {
+    "query": "open Numbers on my mac, take the budget sheet in ~/Documents/2026 budget.numbers and export every tab as a separate PDF into ~/Desktop/budget-pdfs",
+    "should_trigger": true
+  },
+  {
+    "query": "clean up our staging S3 bucket - delete everything under logs/ older than 90 days, there's like 40k objects. then tell me how much we freed",
+    "should_trigger": true
+  },
+  {
+    "query": "帮我把这 12 篇草稿按排期发到公众号，每天一篇，从明天开始",
+    "should_trigger": true
+  },
+  {
+    "query": "can you email the Q3 invoice PDF to all 23 clients in clients.xlsx? subject line 'Q3 invoice', attach each client's own file from invoices/",
+    "should_trigger": true
+  },
+  {
+    "query": "you said the deploy was done but the site still shows the old version. did it actually work? check and fix it, and this time prove it",
+    "should_trigger": true
+  },
+  {
+    "query": "把这个 app 提交到 TestFlight，中间要登录 Apple 账号的时候叫我",
+    "should_trigger": true
+  },
+  {
+    "query": "run the db migration on prod (migrations/0042_split_orders.sql) and then backfill the new table, should take a while, I'm going to bed so keep going without me",
+    "should_trigger": true
+  },
+  {
+    "query": "explain how the deploy script in scripts/deploy.sh works, I want to understand the rollback part before I touch it",
+    "should_trigger": false
+  },
+  {
+    "query": "重构一下 src/server/storage/r2.ts，把重复的签名逻辑抽成一个函数，顺便补上单测",
+    "should_trigger": false
+  },
+  {
+    "query": "what's the difference between git reset --hard and git revert? when would I use each one",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我写一封催客户付款的邮件草稿，语气客气一点，写好给我看，我自己发",
+    "should_trigger": false
+  },
+  {
+    "query": "look up the latest release notes for Playwright and summarise what changed in the last two versions",
+    "should_trigger": false
+  },
+  {
+    "query": "write a python script that deletes files older than 90 days from a folder, with a --dry-run flag and a test",
+    "should_trigger": false
+  },
+  {
+    "query": "review the diff on my current branch for bugs before I open the PR, focus on the payment webhook handler",
+    "should_trigger": false
+  },
+  {
+    "query": "我的 budget.csv 里 C 列是收入 D 列是成本，帮我加一列利润率，保留两位小数",
+    "should_trigger": false
+  },
+  {
+    "query": "draw me an architecture diagram of how browser automation agents choose between DOM snapshots and screenshots",
+    "should_trigger": false
+  },
+  {
+    "query": "run the test suite in apps/web and tell me which tests fail and why",
+    "should_trigger": false
+  }
+]

@@ -1,5 +1,6 @@
 {
   "name": "taskpact",
+  "description": "An execution contract skill for AI agent harnesses: preflight, route choice, risk tiers and handoff, verification, checkpoints, budget.",
   "private": true,
   "license": "MIT",
   "type": "module",
