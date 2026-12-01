@@ -330,11 +330,10 @@ test("log writes one run line without a task file and applies the same evidence 
   assert.equal(run(["status"]).trim(), "No open tasks.");
 });
 
-test("log appends to a run log whose older lines have no evidence field", (t) => {
+test("log appends after a line written by close", (t) => {
   const { run, readRuns } = fixture(t);
   const id = run(["init", "--goal", "Old style"]).trim();
   run(["close", id, "--status", "unverified"]);
-  const dir = process.env.TASKPACT_TEST_DIR;
   const [first] = readRuns();
   assert.equal(first.evidence, null);
   run(["log", "--goal", "New style", "--status", "unverified"]);
