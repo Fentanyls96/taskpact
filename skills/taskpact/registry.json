@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "checked": "2026-12-01",
+  "staleAfterDays": 90,
+  "routes": [
+    {
+      "id": "official",
+      "order": 1,
+      "name": "Official API, MCP server or vendor CLI",
+      "useWhen": "The target software ships its own API, MCP server or CLI that covers the task.",
+      "tools": []
+    },
+    {
+      "id": "cli-harness",
+      "order": 2,
+      "name": "Generated CLI for open-source desktop software",
+      "useWhen": "The target is open-source desktop software and the task is repeated or batched.",
+      "tools": [
+        {
+          "name": "CLI-Anything",
+          "repo": "HKUDS/CLI-Anything",
+          "pinned": "v0.4.0",
+          "license": "Apache-2.0",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "bin": "cli-hub",
+          "install": "pip install cli-anything-hub",
+          "notes": "cli-hub runs the install command stored in its registry. Read `cli-hub info <name>` before `cli-hub install <name>`.",
+          "default": true,
+          "card": "references/tools/cli-hub.md",
+          "verification": "help-only"
+        }
+      ]
+    },
+    {
+      "id": "browser",
+      "order": 3,
+      "name": "Browser through DOM and accessibility snapshot",
+      "useWhen": "The task happens on a web page.",
+      "tools": [
+        {
+          "name": "agent-browser",
+          "repo": "vercel-labs/agent-browser",
+          "pinned": "v0.45.0",
+          "license": "Apache-2.0",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "bin": "agent-browser",
+          "install": "npm install -g agent-browser",
+          "default": true,
+          "card": "references/tools/agent-browser.md",
+          "verification": "end-to-end"
+        },
+        {
+          "name": "Playwright MCP",
+          "repo": "microsoft/playwright-mcp",
+          "pinned": "v0.0.86",
+          "license": "Apache-2.0",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "bin": null,
+          "install": "npx @playwright/mcp@latest",
+          "default": false,
+          "card": null,
+          "verification": "none"
+        },
+        {
+          "name": "browser-use",
+          "repo": "browser-use/browser-use",
+          "pinned": "1.0.10",
+          "license": "MIT",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "bin": null,
+          "install": "pip install 'browser-use==1.0.10'",
+          "default": false,
+          "card": null,
+          "verification": "none"
+        }
+      ]
+    },
+    {
+      "id": "desktop-ax",
+      "order": 4,
+      "name": "Native desktop apps through the OS accessibility tree",
+      "useWhen": "The task is in a native desktop app that exposes an accessibility tree.",
+      "tools": [
+        {
+          "name": "agent-desktop",
+          "repo": "vercel-labs/agent-desktop",
+          "pinned": "v1.4.0",
+          "license": "Apache-2.0",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "bin": "agent-desktop",
+          "install": "npm install -g agent-desktop",
+          "default": true,
+          "card": "references/tools/agent-desktop.md",
+          "verification": "help-only"
+        },
+        {
+          "name": "Peekaboo",
+          "repo": "openclaw/Peekaboo",
+          "pinned": "v4.9.10",
+          "license": "MIT",
+          "platforms": [
+            "darwin"
+          ],
+          "bin": "peekaboo",
+          "install": "brew install openclaw/tap/peekaboo",
+          "default": false,
+          "card": null,
+          "verification": "none"
+        },
+        {
+          "name": "Windows-MCP",
+          "repo": "CursorTouch/Windows-MCP",
+          "pinned": "v0.9.0",
+          "license": "MIT",
+          "platforms": [
+            "win32"
+          ],
+          "bin": null,
+          "install": "uvx windows-mcp serve",
+          "default": false,
+          "card": null,
+          "verification": "none"
+        },
+        {
+          "name": "Cua Driver",
+          "repo": "trycua/cua",
+          "pinned": null,
+          "license": "MIT",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "bin": null,
+          "install": "See https://cua.ai/docs/cua-driver/quickstart",
+          "notes": "Monorepo: the latest release tag belongs to another component, so this entry is tracked by last push only. The upstream installer is a piped shell script; read it before running.",
+          "default": false,
+          "card": null,
+          "verification": "none"
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "order": 5,
+      "name": "Android and iOS devices",
+      "useWhen": "The task is in a mobile app on a connected device or emulator.",
+      "tools": [
+        {
+          "name": "Mobilerun",
+          "repo": "droidrun/mobilerun",
+          "pinned": "v0.7.4",
+          "license": "MIT",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "bin": "mobilerun",
+          "install": "uv tool install mobilerun",
+          "default": false,
+          "card": null,
+          "verification": "none"
+        }
+      ]
+    },
+    {
+      "id": "vision",
+      "order": 6,
+      "name": "Screenshots and coordinates",
+      "useWhen": "Nothing above can reach the control: custom-drawn UI, games, canvas apps.",
+      "tools": [
+        {
+          "name": "Midscene",
+          "repo": "web-infra-dev/midscene",
+          "pinned": "v1.18.3",
+          "license": "MIT",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "bin": null,
+          "install": "See https://www.midscenejs.com/skills",
+          "default": false,
+          "card": null,
+          "verification": "none"
+        }
+      ]
+    },
+    {
+      "id": "session-reuse",
+      "order": 7,
+      "optIn": true,
+      "name": "Unofficial site commands through your own logged-in browser",
+      "useWhen": "Only when the user asks for it by name and the account is their own.",
+      "tools": [
+        {
+          "name": "OpenCLI",
+          "repo": "jackwener/OpenCLI",
+          "pinned": "v2.0.3",
+          "license": "Apache-2.0",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "bin": "opencli",
+          "install": "npm install -g @jackwener/opencli",
+          "notes": "Uses unofficial site interfaces. A site can change them or restrict the account without notice.",
+          "default": true,
+          "card": "references/tools/opencli.md",
+          "verification": "help-only"
+        }
+      ]
+    }
+  ]
+}

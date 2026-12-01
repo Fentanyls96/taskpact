@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "remote-script-to-shell",
+      "tier": "never",
+      "decision": "deny",
+      "reason": "Running a script straight from the network skips any chance to read it first. Download it, read it, then run the file.",
+      "matcher": {
+        "type": "pipe-to-shell",
+        "sources": ["curl", "wget", "iwr", "irm", "Invoke-WebRequest", "Invoke-RestMethod"],
+        "sinks": ["sh", "bash", "zsh", "dash", "ksh", "fish", "iex", "Invoke-Expression"],
+        "evalSinks": ["eval", "source", "."],
+        "powershellSinks": ["iex", "Invoke-Expression"],
+        "powershellSources": ["iwr", "irm", "Invoke-WebRequest", "Invoke-RestMethod", "DownloadString", "Net.WebClient", "curl", "wget"]
+      }
+    },
+    {
+      "id": "guard-or-settings-write",
+      "tier": "never",
+      "decision": "deny",
+      "reason": "Shell writes to Claude Code settings files or to this guard can switch the guard off. Change them yourself, outside the agent.",
+      "matcher": {
+        "type": "protected-write",
+        "pathPatterns": [
+          "(^|/)\\.claude/settings[^/\\s'\"]*\\.json($|[^A-Za-z0-9._-])",
+          "(^|/)managed-settings\\.json($|[^A-Za-z0-9._-])"
+        ],
+        "protectGuardDir": true,
+        "writeAnyArg": [
+          "rm", "unlink", "shred", "truncate", "touch", "chmod", "chown", "chflags", "mv", "ln", "tee", "dd",
+          "install", "rsync", "sponge", "patch", "vi", "vim", "nvim", "nano", "emacs", "ed", "ex",
+          "python", "python3", "node", "deno", "bun", "ruby",
+          "Set-Content", "Add-Content", "Out-File", "Remove-Item", "Copy-Item", "Move-Item", "New-Item"
+        ],
+        "writeLastArg": ["cp"],
+        "inPlaceWriters": {
+          "sed": ["-i", "--in-place"],
+          "perl": ["-i"]
+        }
+      }
+    },
+    {
+      "id": "claude-hooks-off",
+      "tier": "never",
+      "decision": "deny",
+      "reason": "Starting Claude Code with disableAllHooks turns this guard off.",
+      "matcher": {
+        "type": "command",
+        "program": "claude",
+        "anyArgContains": ["disableAllHooks"]
+      }
+    },
+    {
+      "id": "rm-recursive-force",
+      "tier": "ask",
+      "decision": "ask",
+      "reason": "Recursive force delete outside the project, or of a root, home or bare wildcard target, cannot be undone.",
+      "matcher": {
+        "type": "rm-recursive-force",
+        "programs": ["rm"],
+        "dangerousTargets": ["/", "/*", "~", "~/", "~/*", "$HOME", "${HOME}", "$HOME/*", "${HOME}/*", "*", ".*", "./*", "../*", ".."]
+      }
+    },
+    {
+      "id": "git-force-push",
+      "tier": "ask",
+      "decision": "ask",
+      "reason": "A force push can overwrite commits other people have pulled.",
+      "matcher": {
+        "type": "command",
+        "program": "git",
+        "optionsWithValue": ["-C", "-c", "--git-dir", "--work-tree", "--namespace"],
+        "subcommand": ["push"],
+        "anyFlag": ["--force", "-f", "--force-with-lease"],
+        "anyOperandStartsWith": ["+"]
+      }
+    },
+    {
+      "id": "git-reset-hard",
+      "tier": "ask",
+      "decision": "ask",
+      "reason": "git reset --hard throws away uncommitted work.",
+      "matcher": {
+        "type": "command",
+        "program": "git",
+        "optionsWithValue": ["-C", "-c", "--git-dir", "--work-tree", "--namespace"],
+        "subcommand": ["reset"],
+        "anyFlag": ["--hard"]
+      }
+    },
+    {
+      "id": "npm-publish",
+      "tier": "ask",
+      "decision": "ask",
+      "reason": "Publishing a package reaches other people and a version cannot be reused.",
+      "matcher": {
+        "type": "command",
+        "program": "npm",
+        "optionsWithValue": ["--prefix", "-w", "--workspace", "--registry", "--userconfig"],
+        "subcommand": ["publish"]
+      }
+    },
+    {
+      "id": "gh-release-create",
+      "tier": "ask",
+      "decision": "ask",
+      "reason": "Creating a GitHub release publishes it and notifies watchers.",
+      "matcher": {
+        "type": "command",
+        "program": "gh",
+        "optionsWithValue": ["-R", "--repo"],
+        "subcommand": ["release", "create"]
+      }
+    },
+    {
+      "id": "gh-pr-merge",
+      "tier": "ask",
+      "decision": "ask",
+      "reason": "Merging a pull request changes a shared branch.",
+      "matcher": {
+        "type": "command",
+        "program": "gh",
+        "optionsWithValue": ["-R", "--repo"],
+        "subcommand": ["pr", "merge"]
+      }
+    },
+    {
+      "id": "twine-upload",
+      "tier": "ask",
+      "decision": "ask",
+      "reason": "Uploading to a package index publishes the package.",
+      "matcher": {
+        "type": "command",
+        "program": "twine",
+        "subcommand": ["upload"]
+      }
+    },
+    {
+      "id": "settings-file-edit",
+      "tier": "ask",
+      "decision": "ask",
+      "reason": "This edit changes Claude Code settings or this guard, which decide what the agent may do.",
+      "matcher": {
+        "type": "file-tool-path",
+        "tools": ["Write", "Edit"],
+        "pathPatterns": [
+          "(^|/)\\.claude/settings[^/\\s'\"]*\\.json$",
+          "(^|/)managed-settings\\.json$"
+        ],
+        "protectGuardDir": true
+      }
+    }
+  ]
+}

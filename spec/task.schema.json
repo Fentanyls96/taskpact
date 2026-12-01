@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/taskpact/spec/task.schema.json",
+  "title": "taskpact task file",
+  "description": "One file per task at ~/.taskpact/tasks/<id>.json. Written by scripts/task.mjs; any tool may read it to resume the task.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "goal",
+    "app",
+    "status",
+    "createdAt",
+    "updatedAt",
+    "budget",
+    "spent",
+    "preflight",
+    "steps",
+    "handoff",
+    "handoffs",
+    "pending",
+    "next",
+    "outcome"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{8}-[a-z0-9]{6}$",
+      "description": "UTC date plus six random characters, e.g. 20261201-k3f9az"
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "app": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Name of the main target software or service, e.g. \"LibreOffice Calc\". Used to find earlier runs on the same target. Null when the task has no single target."
+    },
+    "harness": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Free text: which agent harness created the task"
+    },
+    "status": {
+      "enum": [
+        "in_progress",
+        "verified",
+        "unverified",
+        "pending_external",
+        "blocked_on_human",
+        "failed"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxSteps",
+        "maxMinutes",
+        "maxCostUsd"
+      ],
+      "properties": {
+        "maxSteps": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "maxMinutes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "maxCostUsd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "spent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "steps",
+        "minutes",
+        "waitedMinutes",
+        "costUsd"
+      ],
+      "properties": {
+        "steps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Active whole minutes: time since createdAt minus waitedMinutes"
+        },
+        "waitedMinutes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Whole minutes spent in blocked_on_human or pending_external. Not counted against maxMinutes."
+        },
+        "costUsd": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Sum of the --cost values reported with steps"
+        }
+      }
+    },
+    "preflight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "needsHuman",
+        "risks",
+        "notes"
+      ],
+      "properties": {
+        "needsHuman": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Steps only the human can do, known before starting"
+        },
+        "risks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "n",
+          "at",
+          "action",
+          "route",
+          "tool",
+          "tier",
+          "result",
+          "evidence",
+          "key"
+        ],
+        "properties": {
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "route": {
+            "enum": [
+              "official",
+              "cli-harness",
+              "browser",
+              "desktop-ax",
+              "mobile",
+              "vision",
+              "session-reuse",
+              "none"
+            ]
+          },
+          "tool": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tier": {
+            "enum": [
+              "do",
+              "tell",
+              "ask"
+            ]
+          },
+          "result": {
+            "enum": [
+              "ok",
+              "failed",
+              "skipped"
+            ]
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Idempotency key. A second step with the same key is refused unless the first one failed."
+          }
+        }
+      }
+    },
+    "handoff": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "need",
+        "resume",
+        "at"
+      ],
+      "properties": {
+        "need": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Exactly what the human has to do"
+        },
+        "resume": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where the agent continues afterwards"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "handoffs": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many times the handoff command was called on this task"
+    },
+    "pending": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "what",
+        "checkAfter",
+        "how",
+        "at"
+      ],
+      "properties": {
+        "what": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checkAfter": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "how": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "next": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The next intended step, in one sentence"
+    },
+    "outcome": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "evidence",
+        "note",
+        "at"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "failed"
+          ]
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/taskpact/spec/run-log.schema.json",
+  "title": "taskpact run log line",
+  "description": "One JSON object per line in ~/.taskpact/runs.jsonl, appended when a task is closed. Must not contain account names, message text or other personal content.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ts",
+    "id",
+    "goal",
+    "app",
+    "status",
+    "routes",
+    "fellBackFrom",
+    "steps",
+    "minutes",
+    "costUsd",
+    "askedHuman",
+    "note"
+  ],
+  "properties": {
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "id": {
+      "type": "string"
+    },
+    "goal": {
+      "type": "string"
+    },
+    "app": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "unverified",
+        "failed"
+      ]
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Distinct routes of steps whose result was ok, in first-use order"
+    },
+    "fellBackFrom": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Distinct routes that had a failed step and were followed by a different route"
+    },
+    "steps": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "minutes": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Active minutes, excluding time spent waiting on a human or an external result"
+    },
+    "costUsd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "askedHuman": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of steps with tier ask plus the task's handoffs count"
+    },
+    "note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}
