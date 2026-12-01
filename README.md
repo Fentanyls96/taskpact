@@ -21,7 +21,17 @@ Every task ends in one of five states: `verified`, `unverified`, `pending_extern
 
 ## Install
 
-One skill, nothing else. Tools for each route are installed only when a task needs them, from the short cards inside the skill.
+Installing the skill gives the agent the contract. It does not give the agent new abilities: operating software still needs a tool for that route, either one the harness already has or one installed on demand.
+
+| Part | Also needs | Who sets it up |
+|---|---|---|
+| The contract: tiers, verification, end states, task file, run log | Node 18+ | Done when the skill is installed |
+| Web pages | The harness's own browser tool, or agent-browser (about 20 MB) with a Chrome | The agent, after asking |
+| Native desktop apps | agent-desktop (about 32 MB); on macOS the Accessibility permission | The agent installs; only you can grant the permission |
+| Open-source desktop software by CLI | Python, cli-hub, and the target software | The agent installs the tool |
+| Harness-level enforcement | The setup under `enforce/` | You |
+
+The agent does not guess. `node skills/taskpact/scripts/doctor.mjs --route <id>` checks this machine and prints the steps in order, each marked as done, for the agent, or for you. The agent asks before the first install of any tool and hands over the steps only you can do.
 
 ```bash
 npx skills add <owner>/taskpact --skill taskpact

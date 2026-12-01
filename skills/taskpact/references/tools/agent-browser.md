@@ -15,8 +15,8 @@ subcommands: [install, open, snapshot, click, wait, get, read, close, fill, chec
 A Rust CLI that drives Chrome one shell command at a time; use this card for the `browser` route.
 
 ## Install
-Run `npm install -g agent-browser`. This is a `tell`-tier action.
-Then run `agent-browser install` once to download Chrome for Testing (`tell` tier, a large download).
+Run `npm install -g agent-browser`. Ask before the first install; `node scripts/doctor.mjs --route browser` gives the steps for this machine (see `setup.md`).
+Then run `agent-browser install` once to download Chrome for Testing (`ask` tier, a large download).
 To skip the download, point it at an installed Chrome: `--executable-path "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"` (or `AGENT_BROWSER_EXECUTABLE_PATH`). The flag is needed only on the `open` that launches the browser.
 
 ## Core loop

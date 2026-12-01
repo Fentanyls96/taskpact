@@ -25,8 +25,8 @@ Route 7 is opt-in. Never choose it on your own, and never use it on an account t
 ## Choosing
 
 1. Check the run log (`~/.taskpact/runs.jsonl`) for an earlier `verified` run whose `app` field matches this task's target (set it with `init --app`). Start from the first route in its `routes` list. Skip routes in its `fellBackFrom` list unless something has changed.
-2. Prefer a tool the harness already provides over installing one. Installing a pinned tool is `tell` tier.
-3. If the harness provides nothing for the route, use the route's default tool below. Load its card only when you need it: the card has the install command and the few commands for the look, act, read-back loop. Run `node scripts/doctor.mjs` from this skill's directory to see what is installed. Do not install a tool that is not in `registry.json` without asking.
+2. Prefer a tool the harness already provides over installing one. The first install of a tool is `ask` tier; see `setup.md`.
+3. If the harness provides nothing for the route, use the route's default tool below. Load its card only when you need it: the card has the install command and the few commands for the look, act, read-back loop. Run `node scripts/doctor.mjs` from this skill's directory to see what is installed, and `node scripts/doctor.mjs --route <id>` for the setup steps on this machine. Do not install a tool that is not in `registry.json` without asking.
 
 | Route | Default tool | Card | Card verified |
 |---|---|---|---|

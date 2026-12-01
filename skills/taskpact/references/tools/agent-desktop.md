@@ -15,7 +15,7 @@ subcommands: [status, permissions, snapshot, find, click, set-value, get, is, wa
 A CLI that reads a native app's accessibility tree as JSON with a ref per element and acts on those refs; use this card for the `desktop-ax` route.
 
 ## Install
-Run `npm install -g agent-desktop` (Homebrew: `brew install agent-desktop`). Installing is a `tell`-tier action.
+Run `npm install -g agent-desktop` (Homebrew: `brew install agent-desktop`). Ask before the first install; `node scripts/doctor.mjs --route desktop-ax` gives the steps for this machine (see `setup.md`).
 Then run `agent-desktop status`. On macOS, `permissions.accessibility.state` must be `granted`, and `screen_recording` must be `granted` for screenshots. The grant goes to the app that launches the CLI (Terminal, iTerm, your agent app). Only the human can grant it: hand off, and ask before running `agent-desktop permissions --guide`, because it opens System Settings. After the grant, confirm with `agent-desktop permissions`.
 
 ## Core loop

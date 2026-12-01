@@ -15,7 +15,7 @@ subcommands: [list, skills, doctor, auth]
 This route is opt-in: use it only when the user names it and the account is their own. OpenCLI runs site commands through the user's logged-in Chrome using unofficial site interfaces that the site can change or restrict without notice. Every command that writes (post, send, like, follow, buy) is `ask`-tier.
 
 ## Install
-Run `npm install -g @jackwener/opencli` (Node.js >= 20.18.1). Installing is a `tell`-tier action.
+Run `npm install -g @jackwener/opencli` (Node.js >= 20.18.1). Ask before the first install; `node scripts/doctor.mjs --route session-reuse` gives the steps for this machine (see `setup.md`).
 OpenCLI also needs its Browser Bridge extension in Chrome (Chrome Web Store, or "Load unpacked" from a release zip). Installing an extension and logging in to the site are handoffs: only the human does them. Then run `opencli doctor` to check the bridge.
 
 ## Core loop

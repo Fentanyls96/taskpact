@@ -31,7 +31,8 @@
           "notes": "cli-hub runs the install command stored in its registry. Read `cli-hub info <name>` before `cli-hub install <name>`.",
           "default": true,
           "card": "references/tools/cli-hub.md",
-          "verification": "help-only"
+          "verification": "help-only",
+          "sizeMb": 19
         }
       ]
     },
@@ -55,7 +56,8 @@
           "install": "npm install -g agent-browser",
           "default": true,
           "card": "references/tools/agent-browser.md",
-          "verification": "end-to-end"
+          "verification": "end-to-end",
+          "sizeMb": 20
         },
         {
           "name": "Playwright MCP",
@@ -111,7 +113,8 @@
           "install": "npm install -g agent-desktop",
           "default": true,
           "card": "references/tools/agent-desktop.md",
-          "verification": "end-to-end"
+          "verification": "end-to-end",
+          "sizeMb": 32
         },
         {
           "name": "Peekaboo",

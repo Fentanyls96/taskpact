@@ -21,7 +21,8 @@ When two rows fit, take the higher tier. When unsure, take the higher tier.
 | Action | Tier | Why |
 |---|---|---|
 | Edit a file tracked in git | `do` | Reversible, user's workspace |
-| Create a branch, install a pinned tool | `tell` | Reversible, changes the environment |
+| Create a branch, upgrade an approved tool | `tell` | Reversible, changes the environment |
+| Install a tool for the first time | `ask` | Puts new software on the user's machine |
 | Rename 200 files in a folder | `tell` | Reversible if you keep the mapping; report it |
 | Delete files outside version control | `ask` | Cannot be undone |
 | Force-push or deploy to production | `ask` | Reaches other people |

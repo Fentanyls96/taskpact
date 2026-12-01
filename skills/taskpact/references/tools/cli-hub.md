@@ -15,7 +15,7 @@ subcommands: [list, search, info, install]
 The package manager for CLI-Anything harnesses (agent-friendly CLIs for desktop apps such as GIMP or Blender); use this card for the `cli-harness` route.
 
 ## Install
-Run `pip install cli-anything-hub`. This is a `tell`-tier action. Prefer a virtual environment.
+Run `pip install cli-anything-hub`. Ask before the first install; `node scripts/doctor.mjs --route cli-harness` gives the steps for this machine (see `setup.md`). Prefer a virtual environment.
 It fetches its registry from hkuds.github.io and caches it in `~/.cli-hub/` for one hour.
 It sends anonymous usage events by default. Set `CLI_HUB_NO_ANALYTICS=1` to opt out.
 
