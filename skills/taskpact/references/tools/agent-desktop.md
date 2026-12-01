@@ -4,7 +4,7 @@ route: desktop-ax
 repo: vercel-labs/agent-desktop
 verifiedVersion: 1.4.0
 verifiedOn: 2026-12-01
-verification: help-only
+verification: end-to-end
 bin: agent-desktop
 install: npm install -g agent-desktop
 help: agent-desktop --help
@@ -42,4 +42,4 @@ Before any retry, read `disposition.retry`: repeat only when it is `safe`. `deli
 - `close-app --force` discards unsaved work; it is `ask`-tier.
 - `complete: false` or `truncated` in a snapshot means missing evidence, not absence.
 - The target window must be on the current desktop Space. A window on another Space, or behind a full-screen app, fails with `WINDOW_NOT_FOUND` or `ACTION_NOT_SUPPORTED` even though the app is running. Moving it is a step for the human: hand off.
-- Observed here: without the Accessibility grant, `snapshot` fails with `PERM_DENIED`. With it, `snapshot` and one `click` ran on Calculator; the full loop was not completed because the window was on another Space.
+- Observed here: without the Accessibility grant, `snapshot` fails with `PERM_DENIED`. With it, a full loop ran on Calculator: `snapshot -i --compact`, seven `click` calls by ref, and a fresh snapshot that showed the result. `find`, `set-value`, `get`, `is` and `wait` were not exercised.

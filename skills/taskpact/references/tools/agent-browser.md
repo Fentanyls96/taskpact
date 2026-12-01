@@ -8,7 +8,7 @@ verification: end-to-end
 bin: agent-browser
 install: npm install -g agent-browser
 help: agent-browser --help
-subcommands: [install, open, snapshot, click, wait, get, read, close]
+subcommands: [install, open, snapshot, click, wait, get, read, close, fill, check, uncheck, select, press, hover, drag, scroll, upload, dialog, tab, frame, is, eval, screenshot, pdf, back, forward, reload]
 ---
 # agent-browser
 
@@ -32,12 +32,28 @@ Pass `--session <name>` on every command. The default session is shared with oth
 | `agent-browser --session t1 read` | Print the visible text of the current page |
 | `agent-browser --session t1 close` | Close the browser for this session |
 
-Add `-c` to `snapshot` to drop empty structural nodes.
+Add `-c` to `snapshot` to drop empty structural nodes. Commands also accept a CSS selector in place of a ref.
+
+Other operations, each run here on practice pages:
+
+| Need | Command |
+|---|---|
+| Text field | `fill <sel> <text>`; `press <key>` for a key such as `Tab` or `Enter` |
+| Checkbox, dropdown | `check <sel>`, `uncheck <sel>`; `select <sel> "<label>" --by label` |
+| Pointer | `hover <sel>`; `drag <src> <dst>`; `scroll down <px>` |
+| File | `upload <sel> <path>`; `screenshot <path>`; `pdf <path>` |
+| Dialogs | `dialog accept [text]` or `dialog dismiss` after the click that opens a confirm or prompt |
+| Tabs and frames | `tab list`, `tab t2`; `frame <sel>`, `frame main` |
+| History | `back`, `forward`, `reload` |
+| State | `is checked|visible|enabled <sel>`; `get value|text|count <sel>`; `eval <js>` |
 
 ## Read back
 After an action, run `get url` and `get title`, then `snapshot -i` or `read` to confirm the expected page or text is there.
 Refs belong to one document. After a navigation, an old ref fails with "is from a document that is no longer loaded" and exit code 1. Take a new snapshot.
-A command that fails exits non-zero and prints a line starting with `✗`. Treat that as a failed step.
+A command that fails exits non-zero and prints a line starting with `✗`. Treat that as a failed step. A missing selector and a ref from an earlier page both fail this way; neither acts on the wrong element.
+Read state back with a different command than the one that acted: `is` or `get` after `check` or `fill`, `eval` on the DOM when it matters.
+After a form submit, `get url` can still print the old URL right after `wait --load load`. Wait for an element of the new page, or read the URL again.
+`open` exits 0 on an HTTP error page. When the status matters, read it: `eval "performance.getEntriesByType('navigation')[0].responseStatus"`.
 
 ## Limits
 - Without `--executable-path`, the first launch needs `agent-browser install`; that download was not exercised here.
@@ -45,3 +61,4 @@ A command that fails exits non-zero and prints a line starting with `✗`. Treat
 - Clicks fail on hidden, disabled or covered elements, such as an element under a consent banner. Dismiss the cover, snapshot again, retry.
 - An idle daemon closes its headless browser after one hour by default (`--idle-timeout` changes it).
 - It writes small session files under `~/.agent-browser/`.
+- A plain `alert()` is accepted automatically; `dialog accept` then reports that no dialog is open. `confirm()` and `prompt()` wait for `dialog accept` or `dialog dismiss`.

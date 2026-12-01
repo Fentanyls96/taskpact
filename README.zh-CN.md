@@ -51,8 +51,9 @@ node skills/taskpact/scripts/doctor.mjs
 | 部分 | 状态 |
 |---|---|
 | 任务命令行、上游检查、卡片检查、Claude Code 钩子 | 由 `npm test` 覆盖 |
-| agent-browser 卡片 | 对公开网页完整跑通 |
-| agent-desktop、cli-hub、OpenCLI 卡片 | 只对照过帮助输出 |
+| agent-browser 卡片 | 在公开练习站上跑过 26 项操作，每项都读回核对 |
+| agent-desktop 卡片 | 在原生应用上完整跑通 |
+| cli-hub、OpenCLI 卡片 | 只对照过帮助输出 |
 | Claude Code 钩子 | 用管道输入测试过，还没在真实会话里运行 |
 | Codex 和 Hermes 的配置 | 依据官方文档和本机帮助输出写成，还没实际运行 |
 

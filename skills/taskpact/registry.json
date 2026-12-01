@@ -111,7 +111,7 @@
           "install": "npm install -g agent-desktop",
           "default": true,
           "card": "references/tools/agent-desktop.md",
-          "verification": "help-only"
+          "verification": "end-to-end"
         },
         {
           "name": "Peekaboo",

@@ -53,8 +53,9 @@ node skills/taskpact/scripts/doctor.mjs
 | Part | Status |
 |---|---|
 | Task CLI, upstream check, card check, Claude Code guard | Covered by `npm test` |
-| agent-browser card | Full loop run against a public page |
-| agent-desktop, cli-hub, OpenCLI cards | Checked against help output only |
+| agent-browser card | 26 operations run on public practice pages, each read back |
+| agent-desktop card | Full loop run on a native app |
+| cli-hub, OpenCLI cards | Checked against help output only |
 | Claude Code guard | Tested by piping hook input to the script; not yet run inside a live session |
 | Codex and Hermes configuration | Written from official docs and local help output; not yet run |
 

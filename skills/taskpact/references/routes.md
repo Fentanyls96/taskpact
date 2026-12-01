@@ -32,7 +32,7 @@ Route 7 is opt-in. Never choose it on your own, and never use it on an account t
 |---|---|---|---|
 | `cli-harness` | cli-hub (CLI-Anything) | `references/tools/cli-hub.md` | help output only |
 | `browser` | agent-browser | `references/tools/agent-browser.md` | full loop |
-| `desktop-ax` | agent-desktop | `references/tools/agent-desktop.md` | help output only |
+| `desktop-ax` | agent-desktop | `references/tools/agent-desktop.md` | full loop |
 | `session-reuse` | OpenCLI | `references/tools/opencli.md` | help output only |
 
 `official` depends on the target software. `mobile` and `vision` have no card yet: use what the harness provides, or ask.
