@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/taskpact/spec/run-log.schema.json",
   "title": "taskpact run log line",
-  "description": "One JSON object per line in ~/.taskpact/runs.jsonl, appended when a task is closed. Must not contain account names, message text or other personal content.",
+  "description": "One JSON object per line in ~/.taskpact/runs.jsonl, appended when a task is closed or logged with the one-call `log` command. Must not contain account names, message text or other personal content.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -74,6 +74,13 @@
       "type": "integer",
       "minimum": 0,
       "description": "Number of steps with tier ask plus the task's handoffs count"
+    },
+    "evidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "What proved the outcome. Always written by current versions; absent from lines written before the field existed."
     },
     "note": {
       "type": [

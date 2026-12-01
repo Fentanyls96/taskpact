@@ -276,6 +276,7 @@ test("close writes run-log routes, fallback, app, cost, and human asks", (t) => 
     minutes: 0,
     costUsd: 0.125,
     askedHuman: 3,
+    evidence: "Four quantities match",
     note: "Count confirmed",
   }]);
 });
@@ -307,4 +308,35 @@ test("status lists open tasks newest first", (t) => {
   run(["close", closed, "--status", "unverified"], { at: "2026-12-01T12:00:03Z" });
   const active = JSON.parse(run(["status", "--json"]));
   assert.deepEqual(active.map((entry) => entry.id), [later, earlier]);
+});
+
+test("log writes one run line without a task file and applies the same evidence rules", (t) => {
+  const { run, readRuns } = fixture(t);
+  run(["log", "--goal", "Read a page title", "--status", "verified"], { code: 5 });
+  run(["log", "--goal", "Read a page title", "--status", "failed"], { code: 5 });
+  run(["log", "--goal", "Read a page title", "--status", "verified", "--evidence", "x", "--route", "telepathy"], { code: 2 });
+  run(["log", "--goal", "Read a page title", "--status", "verified", "--evidence", "x", "--route", "none"], { code: 2 });
+  const id = run([
+    "log", "--goal", "Read a page title", "--app", "example.com", "--status", "verified",
+    "--route", "browser", "--fell-back-from", "official", "--evidence", "title matches curl", "--steps", "6", "--asked", "0",
+  ]).trim();
+  assert.match(id, /^20261201-[a-z0-9]{6}$/);
+  assert.deepEqual(readRuns(), [{
+    ts: now, id, goal: "Read a page title", app: "example.com", status: "verified",
+    routes: ["browser"], fellBackFrom: ["official"], steps: 6, minutes: 0, costUsd: 0,
+    askedHuman: 0, evidence: "title matches curl", note: null,
+  }]);
+  run(["status"]);
+  assert.equal(run(["status"]).trim(), "No open tasks.");
+});
+
+test("log appends to a run log whose older lines have no evidence field", (t) => {
+  const { run, readRuns } = fixture(t);
+  const id = run(["init", "--goal", "Old style"]).trim();
+  run(["close", id, "--status", "unverified"]);
+  const dir = process.env.TASKPACT_TEST_DIR;
+  const [first] = readRuns();
+  assert.equal(first.evidence, null);
+  run(["log", "--goal", "New style", "--status", "unverified"]);
+  assert.equal(readRuns().length, 2);
 });

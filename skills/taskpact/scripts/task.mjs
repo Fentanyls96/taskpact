@@ -29,6 +29,10 @@ const usage = `Usage: node task.mjs <command>
   handoff <id> --need <text> --resume <text>
   pending <id> --what <text> --check-after <ISO date-time> --how <text>
   close <id> --status verified|unverified|failed [--evidence <text>] [--note <text>]
+  log --goal <text> --status verified|unverified|failed [--app <name>]
+      [--route <route>]... [--fell-back-from <route>]... [--evidence <text>]
+      [--note <text>] [--steps N] [--asked N]
+      One call for a small task: writes a run-log line and no task file.
   resume <id>
   show <id>
   status [--json]
@@ -135,6 +139,9 @@ const validRun = shape({
   costUsd: money,
   askedHuman: integer,
   note: nullableString,
+}, {
+  // Optional so that lines written before this field existed still load.
+  evidence: nullableString,
 });
 
 function checkTask(task, id) {
@@ -422,6 +429,7 @@ function buildRun(task) {
     minutes: task.spent.minutes,
     costUsd: task.spent.costUsd,
     askedHuman,
+    evidence: task.outcome.evidence,
     note: task.outcome.note,
   };
 }
@@ -455,6 +463,50 @@ async function close([id, ...args]) {
       throw error;
     }
   });
+}
+
+async function log(args) {
+  const flags = parseFlags(args, {
+    values: ["goal", "status", "app", "evidence", "note", "steps", "asked"],
+    repeatable: ["route", "fell-back-from"],
+  });
+  const goal = requiredText(flags, "goal");
+  const status = enumFlag(flags, "status", closed);
+  const usedRoutes = flags.route ?? [];
+  const abandoned = flags["fell-back-from"] ?? [];
+  for (const [name, list] of [["route", usedRoutes], ["fell-back-from", abandoned]]) {
+    for (const value of list) {
+      if (!routes.includes(value) || value === "none") {
+        throw new CliError(2, `--${name} must be one of ${routes.filter((route) => route !== "none").join(", ")}`);
+      }
+    }
+  }
+  if (status === "verified" && !flags.evidence?.trim()) throw new CliError(5, "Logging as verified requires --evidence");
+  if (status === "failed" && !flags.note?.trim()) throw new CliError(5, "Logging as failed requires --note");
+  const at = now().toISOString();
+  const suffix = Array.from({ length: 6 }, () => alphabet[randomInt(alphabet.length)]).join("");
+  const run = {
+    ts: at,
+    id: `${at.slice(0, 10).replaceAll("-", "")}-${suffix}`,
+    goal,
+    app: flags.app ?? null,
+    status,
+    routes: [...new Set(usedRoutes)],
+    fellBackFrom: [...new Set(abandoned)],
+    steps: numberFlag(flags, "steps", { minimum: 0, safeInteger: true }) ?? 0,
+    minutes: 0,
+    costUsd: 0,
+    askedHuman: numberFlag(flags, "asked", { minimum: 0, safeInteger: true }) ?? 0,
+    evidence: flags.evidence ?? null,
+    note: flags.note ?? null,
+  };
+  checkRun(run);
+  await mkdir(home, { recursive: true, mode: 0o700 });
+  await withRunLogLock(async () => {
+    const existing = await readRunLog();
+    await atomicWrite(runLogPath, `${existing}${JSON.stringify(run)}\n`);
+  });
+  console.log(run.id);
 }
 
 async function show([id, ...args]) {
@@ -533,6 +585,7 @@ async function main([command, ...args]) {
     case "handoff": return wait(args, "blocked_on_human");
     case "pending": return wait(args, "pending_external");
     case "close": return close(args);
+    case "log": return log(args);
     case "show": return show(args);
     case "resume": return resume(args);
     case "status": return list(args, false);

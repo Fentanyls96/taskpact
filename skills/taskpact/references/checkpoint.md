@@ -4,6 +4,8 @@ Purpose: keep the task file current so another session or agent can continue wit
 
 This is joint 5 of the execution contract in `SKILL.md`, which also says when a task file is needed: an `ask`-tier action, more than about ten steps, or any chance of continuing in another session.
 
+For a small task that needs no task file, record it at the end with one `log` call (see `SKILL.md`).
+
 ## When to record
 
 | Moment | Command |

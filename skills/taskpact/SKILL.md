@@ -7,7 +7,7 @@ description: Execution contract for agent tasks that have real-world side effect
 
 Models and tools keep getting better at seeing screens and taking actions. What does not improve on its own is what happens between the steps: whether the task could ever succeed, who must approve what, how success is proven, and how the work survives a new session. This skill covers those joints and nothing else.
 
-Skip it for questions, for lookups that change nothing, and for edits to files in your own workspace. When a task is small (under about ten steps, no `ask`-tier action), apply the tiers, verification and end states in your head and do not create a task file.
+Skip it for questions, for lookups that change nothing, and for edits to files in your own workspace. When a task is small (under about ten steps, no `ask`-tier action), apply the tiers, verification and end states in your head and do not create a task file. Finish with one `log` call so the next run on the same app knows which route worked.
 
 ## The six joints
 
@@ -75,6 +75,7 @@ node scripts/task.mjs close <id> --status verified --evidence "PDF opened, 3 pag
 node scripts/task.mjs resume <id>
 node scripts/task.mjs status
 node scripts/task.mjs due
+node scripts/task.mjs log --goal "Read the release tag" --app GitHub --status verified --route official --evidence "API tag equals the releases page"
 ```
 
 Flags not shown above:
@@ -84,6 +85,7 @@ Flags not shown above:
 | `init` | `--app <name>` (main target software, used to find earlier runs), `--harness`, `--max-cost <usd>`, and repeatable `--needs-human`, `--risk`, `--note` for the preflight findings |
 | `step` | `--tool <name>`, `--key <text>` (idempotency key), `--cost <usd>`, `--next <text>` (the next intended step). `--route` is one of `official`, `cli-harness`, `browser`, `desktop-ax`, `mobile`, `vision`, `session-reuse`, or `none` for a step that touches no software |
 | `close` | `--note <text>`; required when the status is `failed` |
+| `log` | One call for a small task, no task file. `--route` and `--fell-back-from` repeat; `--steps`, `--asked`, `--note`. The same evidence and note rules as `close` |
 | `status`, `due` | `--json` |
 
 A `step` on a task that is `blocked_on_human` or `pending_external` resumes it. Time spent waiting in those two states does not count against `--max-minutes`.
