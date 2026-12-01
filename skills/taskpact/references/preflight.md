@@ -13,6 +13,7 @@ Run this once, after you understand the goal and before you touch the target sof
 | OS permissions | Does the harness have the permissions the route needs, such as accessibility or screen recording? |
 | Human-only steps | Which steps only the human can do: sign-in, 2FA codes, payment, CAPTCHA, anything that needs their legal identity |
 | Irreversible steps | Which planned actions are `ask` tier, and which, if any, are `never` |
+| Window | For a desktop app: is its window on the current desktop Space and not minimized? A window on another Space or behind a full-screen app cannot be read. Only the human can move it |
 | Budget | Steps, minutes and cost the user allows; if none was given, start with 30 steps and 20 minutes and say so |
 | Proof | What will count as evidence at the end, and through which channel you will read it |
 
